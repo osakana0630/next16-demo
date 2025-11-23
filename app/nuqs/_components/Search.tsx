@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState, useMemo } from 'react';
 import { useQueryStates } from 'nuqs';
+import { debounce } from 'es-toolkit';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,8 +33,18 @@ export function Search({ categories }: SearchProps) {
   const [{ name, categoryId, _sort, price_gte, price_lte }, setParams] =
     useQueryStates(searchParamsParser);
   const isComposingRef = useRef(false);
+  const [inputValue, setInputValue] = useState(name);
+
+  const debouncedSetName = useMemo(
+    () =>
+      debounce((value: string) => {
+        setParams({ name: value, _page: 1 });
+      }, 300),
+    [setParams],
+  );
 
   const handleReset = () => {
+    setInputValue('');
     setParams({
       name: '',
       categoryId: null,
@@ -53,10 +64,12 @@ export function Search({ categories }: SearchProps) {
           <Input
             id="search"
             type="text"
-            value={name}
+            value={inputValue}
             onChange={(e) => {
+              const value = e.target.value;
+              setInputValue(value);
               if (!isComposingRef.current) {
-                setParams({ name: e.target.value || '', _page: 1 });
+                debouncedSetName(value);
               }
             }}
             onCompositionStart={() => {
@@ -64,7 +77,7 @@ export function Search({ categories }: SearchProps) {
             }}
             onCompositionEnd={(e) => {
               isComposingRef.current = false;
-              setParams({ name: e.currentTarget.value || '', _page: 1 });
+              debouncedSetName(e.currentTarget.value);
             }}
             placeholder="商品名で検索..."
           />

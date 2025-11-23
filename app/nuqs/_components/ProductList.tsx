@@ -29,7 +29,9 @@ export async function ProductList() {
   ]);
 
   const totalPages = Math.ceil(total / LIMIT);
-  const categoryMap = new Map(categories.map((c) => [c.id, c.label]));
+  const categoryMap = new Map(
+    categories.map((c) => [Number(c.id), c.label]),
+  );
   const page = params._page;
 
   return (
@@ -44,9 +46,9 @@ export async function ProductList() {
             <CardContent className="flex items-center justify-between">
               <div>
                 <h3 className="font-medium">{product.name}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {categoryMap.get(product.categoryId)}
-                </p>
+                <span className="inline-block rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                  {categoryMap.get(Number(product.categoryId)) ?? '不明'}
+                </span>
               </div>
               <p className="text-lg font-bold">
                 ¥{product.price.toLocaleString()}
