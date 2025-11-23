@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { fetchBlogs } from "../../_api";
+import Link from 'next/link';
+import { fetchBlogs } from '../../_api';
 
 export const BlogList = async () => {
   const blogs = await fetchBlogs();

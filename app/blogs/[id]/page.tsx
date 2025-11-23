@@ -1,5 +1,5 @@
-import { fetchBlog } from "@/app/_api";
-import { notFound } from "next/navigation";
+import { fetchBlog } from '@/app/_api';
+import { notFound } from 'next/navigation';
 
 type Props = {
   params: Promise<{ id: number }>; // Promiseを付与

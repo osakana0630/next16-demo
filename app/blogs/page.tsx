@@ -1,5 +1,5 @@
-import { Suspense } from "react";
-import { BlogList } from "./_components/blogList";
+import { Suspense } from 'react';
+import { BlogList } from './_components/blogList';
 
 export default async function BlogPage() {
   return (
