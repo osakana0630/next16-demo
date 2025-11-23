@@ -3,7 +3,6 @@ import { ProductList } from './_components/ProductList';
 import { ProductListSkeleton } from './_components/ProductListSkeleton';
 import { Search } from './_components/Search';
 import { fetchCategories } from '@/app/_api';
-import { searchParamsCache } from './_lib/searchParams';
 import type { SearchParams } from 'nuqs/server';
 
 type PageProps = {
@@ -11,7 +10,6 @@ type PageProps = {
 };
 
 export default async function NuqsPage({ searchParams }: PageProps) {
-  await searchParamsCache.parse(searchParams);
   const categories = await fetchCategories();
 
   return (
@@ -22,7 +20,7 @@ export default async function NuqsPage({ searchParams }: PageProps) {
       </p>
       <Search categories={categories} />
       <Suspense fallback={<ProductListSkeleton />}>
-        <ProductList />
+        <ProductList searchParams={searchParams} />
       </Suspense>
     </div>
   );

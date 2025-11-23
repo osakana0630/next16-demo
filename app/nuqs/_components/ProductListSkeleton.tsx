@@ -6,7 +6,7 @@ export function ProductListSkeleton() {
     <div>
       <Skeleton className="mb-3 h-5 w-24" />
       <div className="grid gap-4">
-        {[...Array(3)].map((_, i) => (
+        {[...Array(10)].map((_, i) => (
           <Card key={i} className="py-4">
             <CardContent className="flex items-center justify-between">
               <div className="space-y-2">

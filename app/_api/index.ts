@@ -1,7 +1,6 @@
 import { Blog } from '../_types/blog';
 import { Category } from '../_types/category';
 import { Product } from '../_types/product';
-import { serialize } from '../nuqs/_lib/searchParams';
 
 const API_BASE_URL = 'http://localhost:50000';
 
@@ -47,8 +46,20 @@ export interface ProductsResponse {
 export async function fetchProducts(
   filters?: ProductFilters,
 ): Promise<ProductsResponse> {
-  const queryString = serialize(filters || {}).replace(/^\?/, '');
-  const url = `${API_BASE_URL}/products?${queryString}&_per_page=10`;
+  const params = new URLSearchParams();
+
+  if (filters?.name) params.set('name', filters.name);
+  if (filters?.categoryId) params.set('categoryId', String(filters.categoryId));
+  if (filters?._sort) params.set('_sort', filters._sort);
+  if (filters?.price_gte) params.set('price_gte', String(filters.price_gte));
+  if (filters?.price_lte && filters.price_lte < 50000) {
+    params.set('price_lte', String(filters.price_lte));
+  }
+
+  params.set('_page', String(filters?._page || 1));
+  params.set('_per_page', '10');
+
+  const url = `${API_BASE_URL}/products?${params}`;
 
   const res = await fetch(url);
   if (!res.ok) {

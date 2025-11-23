@@ -17,10 +17,16 @@ import {
 import { PackageSearch } from 'lucide-react';
 import { fetchProducts, fetchCategories } from '@/app/_api';
 import { searchParamsCache, serialize } from '../_lib/searchParams';
+import type { SearchParams } from 'nuqs/server';
 
 const LIMIT = 10;
 
-export async function ProductList() {
+type Props = {
+  searchParams: Promise<SearchParams>;
+};
+
+export async function ProductList({ searchParams }: Props) {
+  await searchParamsCache.parse(searchParams);
   const params = searchParamsCache.all();
 
   const [{ products, total }, categories] = await Promise.all([
@@ -29,9 +35,7 @@ export async function ProductList() {
   ]);
 
   const totalPages = Math.ceil(total / LIMIT);
-  const categoryMap = new Map(
-    categories.map((c) => [Number(c.id), c.label]),
-  );
+  const categoryMap = new Map(categories.map((c) => [Number(c.id), c.label]));
   const page = params._page;
 
   return (
